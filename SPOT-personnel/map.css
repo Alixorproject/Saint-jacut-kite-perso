@@ -2,14 +2,14 @@
 main{padding:10px 14px;max-width:1160px}
 #mainGrid,.map-section{display:block;margin:0}
 .mapwrap{border-radius:13px}
-#map{height:clamp(195px,calc(100dvh - 315px),510px);min-height:0}
+#map{height:clamp(390px,calc(200dvh - 630px),1020px);min-height:0}
 .legendbox.depth-legend{bottom:18px}
 .panel .map-timeline-overlay{position:static;transform:none;width:100%;margin:0;padding:0}
 .panel .spot-card{border:0;padding:9px 0;margin:0}
 .spot-card label,.tech-bottom,.cal-toggle,.cal-panel{display:none!important}
 .spot-card select#spot{font-size:19px;padding:4px 0;width:100%;border:0;background:white;font-weight:600}
 .panel #spotResult{margin:2px 0 0!important;font-size:12px}
-.panel .metrics{margin:0;grid-template-columns:1fr 1.4fr}
+main>.metrics{margin:0 0 10px;grid-template-columns:1fr 1.4fr;align-items:start}
 .metric.card{padding:4px 0;border:none}
 .metric.card strong{font-size:14px;line-height:1.3}
 .panel .chartwrap{border:none}
@@ -19,7 +19,7 @@ canvas#chart{width:100%;height:78px}
 .panel input[type=range]{cursor:pointer}
 @media(min-width:780px){
 #mainGrid .map-section{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);align-items:center;gap:24px}
-#map{height:clamp(365px,calc(100dvh - 24px),735px)}
+#map{height:clamp(730px,calc(200dvh - 48px),1470px)}
 canvas#chart{height:125px}
-.panel .metrics{margin:18px 0}
+.map-section>.panel{align-self:start;position:sticky;top:10px}
 }
