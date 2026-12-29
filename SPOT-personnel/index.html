@@ -26,6 +26,11 @@ nav .active{color:#2469a1;border-color:currentColor}
 .wrap{height:48px;gap:10px}.brand img{width:clamp(112px,36vw,147px)}.brand svg{width:21px}.mast a{font-size:12px}
 header>div{display:block}nav{justify-content:space-between;gap:4px}nav button{font-size:clamp(12px,3.55vw,14px);padding:11px 1px}
 }
+
+#expand{position:fixed;left:8px;top:calc(var(--map-top,160px) + 82px);z-index:5;background:white;color:#101112;box-shadow:0 1px 5px #0002;border:1px solid #aaa;padding:8px 10px;font-size:12px}
+#journal:not([hidden])~#expand,body.focus .mast,body.focus header,body.focus #tabs{display:none}
+body.focus #expand{top:82px;background:#101112;color:#e6ff00}
+#viewer{min-height:0}
 </style></head><body>
 <div class="mast"><div class="wrap">
 <a class="brand" target="_blank" rel="noopener" href="https://www.tntkiteboards.com/fr/"><svg aria-hidden="true" viewBox="0 0 100 100">
@@ -47,6 +52,7 @@ header>div{display:block}nav{justify-content:space-between;gap:4px}nav button{fo
 <iframe hidden id="journal" title="Carnet de sessions" src="journal.html"></iframe>
 <iframe id="viewer" title="Carte de marée et profondeur" ></iframe>
 
+<button type="button" id="expand" hidden aria-pressed="false" onclick="toggleMap()">⛶ Plein écran</button>
 <div id="tabs" aria-label="Navigation">
 <button class="chosen" aria-current="page" onclick="backMap()"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Carte</button>
 <button onclick="journalView()"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M7 2v6m10-6v6"/></svg>Sessions</button>
@@ -83,7 +89,7 @@ function backMap(){
  tab(0)
  document.querySelector('header').hidden=false;journal.hidden=true;viewer.hidden=false
  buttons.forEach(b=>b.classList.toggle('active',b.dataset.zone===viewer.dataset.zone))
- viewer.contentWindow.dispatchEvent(new Event('resize'))
+ viewer.contentWindow.dispatchEvent(new Event('resize'));requestAnimationFrame(positionButton)
 }
 function openZone(zone,updateHash=true){
  if(!journal.hidden){backMap();if(zone===viewer.dataset.zone)return}
@@ -95,6 +101,34 @@ function openZone(zone,updateHash=true){
 }
 
 buttons.forEach(b=>b.addEventListener('click',()=>openZone(b.dataset.zone)));
+const expand=document.getElementById('expand')
+function positionButton(){
+ const frame=viewer.contentDocument
+ const map=frame?.getElementById('map')
+ if(!map||viewer.hidden)return
+ const top=viewer.getBoundingClientRect().top+map.getBoundingClientRect().top
+ expand.style.setProperty('--map-top',top+'px')
+ expand.hidden=top+82<viewer.getBoundingClientRect().top||top+115>viewer.getBoundingClientRect().bottom
+}
+function toggleMap(){
+ const on=document.body.classList.toggle('focus')
+ viewer.contentDocument.documentElement.classList.toggle('focus',on)
+ expand.setAttribute('aria-pressed',String(on))
+ expand.textContent=on?'✕ Réduire':'⛶ Plein écran'
+ viewer.contentWindow.scrollTo(0,0)
+ requestAnimationFrame(positionButton)
+}
+function escapeFocus(e){if(e.key==='Escape'&&document.body.classList.contains('focus'))toggleMap()}
+document.addEventListener('keydown',escapeFocus)
+window.addEventListener('resize',positionButton)
+viewer.addEventListener('load',()=>{
+ const frame=viewer.contentDocument
+ if(!frame?.getElementById('map'))return
+ frame.addEventListener('keydown',escapeFocus)
+ frame.addEventListener('scroll',positionButton,{passive:true})
+ new ResizeObserver(positionButton).observe(frame.querySelector('.metrics'))
+ positionButton()
+})
 const initial=(location.hash||'').replace('#','');
 openZone(Object.hasOwn(sources,initial)?initial:'st-jacut',false);
 </script>
