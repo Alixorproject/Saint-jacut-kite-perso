@@ -1,0 +1,17 @@
+Version personnelle — à conserver en privé
+
+Copie de la maquette interactive avec Carte et Sessions, sans compte utilisateur intégré. Les neuf sessions de départ et les remarques figurent en clair dans data.js. Ne déposez pas ce dossier dans le dépôt public, même dans un sous-dossier. Pour un accès à distance, protégez tout le site par authentification.
+
+Les modifications restent dans le navigateur, pour l’adresse utilisée. Elles ne sont pas dans cette archive. Avant de changer de navigateur ou d’hébergement, ouvrez Sessions sur l’ancien site, enlevez les filtres et choisissez Exporter CSV. Gardez cette copie séparément. La réinitialisation de la démo efface les modifications locales. Il n’y a pas d’import CSV automatique.
+
+La carte démarre sur une date d’exemple. Utilisez Maintenant pour revenir au présent.
+
+Essai local
+
+Décompressez l’archive. Dans le dossier contenant index.html, ouvrez un terminal et lancez la commande suivante avec Python 3 installé.
+
+python3 -m http.server 8000 --bind 127.0.0.1
+
+Sous Windows, utilisez py à la place de python3. Ouvrez http://127.0.0.1:8000/ dans votre navigateur. Arrêtez le serveur avec Ctrl+C. Une connexion Internet est nécessaire pour les fonds de carte.
+
+Cartographie Leaflet, OpenStreetMap et Esri. Constantes de Berck et Cayeux issues du projet tide-projectio de perpective2410 sur GitHub.
